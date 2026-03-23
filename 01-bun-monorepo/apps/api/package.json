@@ -1,0 +1,12 @@
+{
+  "name": "@01-bun-monorepo/api",
+  "type": "module",
+  "module": "index.ts",
+  "scripts": {
+    "start": "bun run index.ts",
+    "dev": "bun run --watch index.ts"
+  },
+  "dependencies": {
+    "@01-bun-monorepo/shared": "workspace:*"
+  }
+}
