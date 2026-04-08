@@ -1,0 +1,9 @@
+{
+  "name": "02-bun-realtime",
+  "version": "1.0.0",
+  "description": "Exemplos de comunicação em tempo real com Bun e WebSocket e SSE)",
+  "main": "index.ts",
+  "devDependencies": {
+    "bun-types": "latest"
+  }
+}

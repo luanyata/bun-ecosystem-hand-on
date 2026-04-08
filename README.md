@@ -11,6 +11,11 @@ Abaixo, você encontrará a lista de projetos e seus respectivos artigos:
 - **Descrição:** Como configurar um monorepo do zero usando apenas o Bun. Exploramos Workspaces, compartilhamento de lógica com Zod, criação de APIs com `Bun.serve` e configurações de TypeScript.
 - **Link do Artigo:** [Clique aqui para ler no Medium](https://github.com/luanyata/bun-ecosystem-hand-on)
 
+### 02. Bun Real-Time — Parte 2: Implementando WebSocket com Bun.js
+- **Pasta:** [`02-bun-realtime`](./02-bun-realtime)
+- **Descrição:** Implementação de um chat multiusuário em tempo real utilizando as APIs nativas de WebSockets e o sistema de Pub/Sub do Bun.
+- **Link do Artigo:** [Clique aqui para ler no Medium (Parte 1)](https://medium.com/@yatadev/bun-real-time-parte-1-websocket-vs-server-sent-events-439d904dadff)
+
 ---
 
 ## 🛠️ Como rodar os projetos
@@ -35,6 +40,20 @@ curl -fsSL https://bun.sh/install | bash
 3. Rode em modo desenvolvimento:
    ```bash
    bun dev
+   ```
+
+### Rodando o Projeto 02
+1. Entre na pasta:
+   ```bash
+   cd 02-bun-realtime
+   ```
+2. Instale as dependências:
+   ```bash
+   bun install
+   ```
+3. Rode o servidor de chat:
+   ```bash
+   bun websocket.ts
    ```
 
 ---

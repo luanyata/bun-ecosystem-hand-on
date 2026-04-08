@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bun WebSocket Chat</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f4f7; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+        #chat-container { width: 400px; height: 600px; background: #fff; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-radius: 12px; display: flex; flex-direction: column; overflow: hidden; }
+        
+        #header { padding: 1rem; background: #007bff; color: white; text-align: center; font-weight: bold; }
+        #messages { flex: 1; padding: 1.5rem; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+        
+        .msg { padding: 8px 12px; border-radius: 12px; max-width: 80%; font-size: 0.95rem; position: relative; }
+        
+        /* Mensagens que EU enviei (Direita) */
+        .msg.user { background: #007bff; color: white; align-self: flex-end; border-bottom-right-radius: 2px; }
+        
+        /* Mensagens que OUTROS enviaram (Esquerda) */
+        .msg.other { background: #e9e9eb; color: #333; align-self: flex-start; border-bottom-left-radius: 2px; }
+        
+        /* Mensagens do sistema (Centro) */
+        .msg.system { background: transparent; color: #888; align-self: center; font-size: 0.8rem; border: none; text-align: center; }
+        
+        .user-label { font-size: 0.7rem; font-weight: bold; margin-bottom: 2px; display: block; opacity: 0.8; }
+        .time { font-size: 0.65rem; opacity: 0.7; display: block; text-align: right; margin-top: 3px; }
+        
+        #input-area { padding: 1rem; border-top: 1px solid #eee; display: flex; gap: 10px; }
+        input { flex: 1; border: 1px solid #ddd; padding: 10px; border-radius: 20px; outline: none; }
+        button { background: #007bff; color: white; border: none; padding: 10px 20px; border-radius: 20px; cursor: pointer; font-weight: bold; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <div id="chat-container">
+        <div id="header">Bun Real-Time Chat 🚀</div>
+        <div id="messages"></div>
+        <div id="input-area">
+            <input type="text" id="msgInput" placeholder="Sua mensagem..." onkeypress="handleEnter(event)">
+            <button onclick="sendMsg()">Enviar</button>
+        </div>
+    </div>
+
+    <script>
+        const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+        const ws = new WebSocket(`${protocol}//${window.location.host}/ws`);
+        const messageBox = document.getElementById('messages');
+        const input = document.getElementById('msgInput');
+        let myName = "";
+
+        ws.onmessage = (event) => {
+            const data = JSON.parse(event.data);
+            
+            // Lógica para salvar quem sou eu
+            if (data.type === 'init') {
+                myName = data.user;
+                appendMessage({ type: 'system', message: `Você entrou como: ${myName}`, time: new Date().toLocaleTimeString() });
+                return;
+            }
+            
+            appendMessage(data);
+        };
+
+        function sendMsg() {
+            if (input.value.trim()) {
+                ws.send(input.value);
+                input.value = '';
+            }
+        }
+
+        function handleEnter(e) {
+            if (e.key === 'Enter') sendMsg();
+        }
+
+        function appendMessage(data) {
+            const div = document.createElement('div');
+            
+            if (data.type === 'system') {
+                div.className = 'msg system';
+                div.textContent = `${data.message} — ${data.time}`;
+            } else {
+                const isMe = data.user === myName;
+                div.className = `msg ${isMe ? 'user' : 'other'}`;
+                
+                div.innerHTML = `
+                    ${!isMe ? `<span class="user-label">${data.user}</span>` : ''}
+                    ${data.message}
+                    <span class="time">${data.time}</span>
+                `;
+            }
+            
+            messageBox.appendChild(div);
+            messageBox.scrollTop = messageBox.scrollHeight;
+        }
+    </script>
+</body>
+</html>
