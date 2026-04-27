@@ -14,7 +14,12 @@ Abaixo, você encontrará a lista de projetos e seus respectivos artigos:
 ### 02. Bun Real-Time — Parte 2: Implementando WebSocket com Bun.js
 - **Pasta:** [`02-bun-realtime`](./02-bun-realtime)
 - **Descrição:** Implementação de um chat multiusuário em tempo real utilizando as APIs nativas de WebSockets e o sistema de Pub/Sub do Bun.
-- **Link do Artigo:** [Clique aqui para ler no Medium (Parte 1)](https://medium.com/@yatadev/bun-real-time-parte-1-websocket-vs-server-sent-events-439d904dadff)
+- **Link do Artigo:** [Clique aqui para ler no Medium (Parte 2)](https://medium.com/@yatadev/bun-real-time-parte-2-implementando-websocket-com-bun-js-6713a19bb2fd)
+
+### 03. Bun Real-Time — Parte 3: Implementando Server-Sent Events (SSE)
+- **Pasta:** [`03-bun-realtime`](./03-bun-realtime)
+- **Descrição:** Explorando o streaming unidirecional de dados do servidor para o cliente usando SSE, uma alternativa leve aos WebSockets para fluxos de dados contínuos.
+- **Link do Artigo:** *Em breve*
 
 ---
 
@@ -54,6 +59,19 @@ curl -fsSL https://bun.sh/install | bash
 3. Rode o servidor de chat:
    ```bash
    bun websocket.ts
+   ```
+### Rodando o Projeto 03
+1. Entre na pasta:
+   ```bash
+   cd 03-bun-realtime
+   ```
+2. Instale as dependências:
+   ```bash
+   bun install
+   ```
+3. Rode o servidor:
+   ```bash
+   bun index.ts
    ```
 
 ---
